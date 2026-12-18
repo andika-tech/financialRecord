@@ -1,7 +1,7 @@
 name: catat_duit
 description: Aplikasi pencatat pemasukan dan pengeluaran dengan siklus gajian.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.4.0

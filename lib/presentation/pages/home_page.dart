@@ -10,6 +10,8 @@ import '../widgets/budget_card.dart';
 import '../widgets/cycle_selector.dart';
 import '../widgets/summary_card.dart';
 import '../widgets/transaction_tile.dart';
+import 'debt_form_page.dart';
+import 'debts_tab.dart';
 import 'recurring_page.dart';
 import 'stats_tab.dart';
 import 'transaction_form_page.dart';
@@ -22,7 +24,8 @@ class HomePage extends ConsumerStatefulWidget {
 }
 
 class _HomePageState extends ConsumerState<HomePage> {
-  static const _titles = ['Catat Duit', 'Riwayat', 'Statistik'];
+  static const _titles = ['Catat Duit', 'Riwayat', 'Statistik', 'Utang'];
+  static const _debtTab = 3;
   int _tab = 0;
 
   @override
@@ -36,6 +39,7 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final onDebtTab = _tab == _debtTab;
     return Scaffold(
       appBar: AppBar(
         title: Text(_titles[_tab]),
@@ -62,15 +66,17 @@ class _HomePageState extends ConsumerState<HomePage> {
       ),
       body: IndexedStack(
         index: _tab,
-        children: const [_DashboardTab(), _HistoryTab(), StatsTab()],
+        children: const [_DashboardTab(), _HistoryTab(), StatsTab(), DebtsTab()],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const TransactionFormPage()),
+          MaterialPageRoute(
+            builder: (_) => onDebtTab ? const DebtFormPage() : const TransactionFormPage(),
+          ),
         ),
         icon: const Icon(Icons.add),
-        label: const Text('Catat'),
+        label: Text(onDebtTab ? 'Tambah utang' : 'Catat'),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -79,6 +85,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Beranda'),
           NavigationDestination(icon: Icon(Icons.history), label: 'Riwayat'),
           NavigationDestination(icon: Icon(Icons.pie_chart_outline), selectedIcon: Icon(Icons.pie_chart), label: 'Statistik'),
+          NavigationDestination(icon: Icon(Icons.people_alt_outlined), selectedIcon: Icon(Icons.people_alt), label: 'Utang'),
         ],
       ),
     );
